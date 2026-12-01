@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank You - Apna Clinic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+      color: #111111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 0;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      max-width: 430px;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding: clamp(16px, 3vh, 28px) clamp(16px, 4vw, 24px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 431px) {
+      body {
+        padding: 10px;
+      }
+
+      .container {
+        height: 96dvh;
+        max-height: 96dvh;
+        border-radius: 20px;
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      color: #111111;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #000000;
+      margin-bottom: 18px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.5;
+      color: #8c8c8c;
+      margin-bottom: 28px;
+      max-width: 340px;
+    }
+
+    .store-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 36px;
+    }
+
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #f5f5f5;
+      color: #111111;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 16px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .store-btn:hover {
+      background-color: #ebebeb;
+    }
+
+    .store-btn:active {
+      transform: scale(0.98);
+    }
+
+    .store-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .services-label {
+      font-size: 15px;
+      color: #8c8c8c;
+      margin-bottom: 16px;
+    }
+
+    .service-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .service-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background-color: #00a38d;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 16px 20px;
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .service-btn:hover {
+      background-color: #008c79;
+    }
+
+    .service-btn:active {
+      transform: scale(0.98);
+    }
+
+    .service-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="logo">
+      <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M50 8C26.8 8 8 26.8 8 50H42V8H50Z" fill="#32B457" />
+        <path d="M58 8V42H92C92 23.2 76.8 8 58 8Z" fill="#1FA7DF" />
+        <path d="M8 58C8 76.8 23.2 92 42 92V58H8Z" fill="#1FA7DF" />
+        <path d="M58 58V92H92V58H58Z" fill="#32B457" />
+        <path d="M42 8H58V42H92V58H58V92H42V58H8V42H42V8Z" fill="#000000" />
+      </svg>
+      <span class="logo-text">apna clinic</span>
+    </div>
+
+    <h1>Thank you for choosing<br />Apna Clinic</h1>
+
+    <p class="subtitle">
+      To download your prescription, please download the Apna Clinic Mobile App.
+    </p>
+
+    <div class="store-buttons">
+      <a
+        class="store-btn"
+        href="https://play.google.com/store/apps/details?id=com.apna.clinic.android"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z" fill="#32BBFF" />
+          <path d="M17.207 8.586L13.792 12l3.415 3.414 3.854-2.183a1.4 1.4 0 0 0 0-2.462l-3.854-2.183z" fill="#FFCE00" />
+          <path d="M13.792 12L3.609 1.814A1.002 1.002 0 0 1 4.65 1.72l12.557 6.866L13.792 12z" fill="#00F076" />
+          <path d="M17.207 15.414L4.65 22.28a1.002 1.002 0 0 1-1.041-.094L13.792 12l3.415 3.414z" fill="#F63448" />
+        </svg>
+        <span>Playstore</span>
+      </a>
+
+      <a
+        class="store-btn"
+        href="https://apps.apple.com/pk/app/apna-clinic/id6807001663"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="24" height="24" rx="5.5" fill="#0D96F6" />
+          <path d="M12 5.2L6.8 14.3h2.1l1.2-2.2h3.8l1.2 2.2h2.1L12 5.2zm-1 5.2l1-1.8 1 1.8h-2z" fill="#FFFFFF" />
+          <path d="M5.5 16.2h13v1.6h-13z" fill="#FFFFFF" />
+        </svg>
+        <span>App Store</span>
+      </a>
+    </div>
+
+    <p class="services-label">Try our services</p>
+
+    <div class="service-buttons">
+      <a
+        class="service-btn"
+        href="https://pharmacy.apnaclinic.com.pk/category/all"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="6" y="4" width="6" height="14" rx="3" />
+          <line x1="6" y1="11" x2="12" y2="11" />
+          <circle cx="16" cy="16" r="3" />
+        </svg>
+        <span>Order Medicine</span>
+      </a>
+
+      <a
+        class="service-btn"
+        href="https://apnaclinic.com.pk/lab-tests"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14.5 4.5l5 5-8.5 8.5a3.536 3.536 0 0 1-5-5l8.5-8.5z" />
+          <path d="M13 6l5 5" />
+          <path d="M9.5 11.5l2 2" />
+          <path d="M7.5 13.5l2 2" />
+          <circle cx="18" cy="17" r="1.5" />
+        </svg>
+        <span>Book Lab Test</span>
+      </a>
+    </div>
+  </main>
+</body>
+</html>

@@ -830,13 +830,22 @@
 
             // Fetch campaign configuration parameters from campaigns.json API endpoint
             try {
-                const res = await fetch(`/api/campaign/${rawCampaignCode}`);
+                let res = await fetch(`/api/campaign/${rawCampaignCode}`);
                 if (res.ok) {
-                    const data = await res.json();
+                    let data = await res.json();
+                    if (data && data.environment === 'qa' && !rawCampaignCode.startsWith('qa_') && data.code === 'qa_default' && rawCampaignCode !== 'default') {
+                        const qaRes = await fetch(`/api/campaign/qa_${rawCampaignCode}`);
+                        if (qaRes.ok) {
+                            const qaData = await qaRes.json();
+                            if (qaData.success && qaData.code !== 'qa_default') {
+                                data = qaData;
+                            }
+                        }
+                    }
                     if (data.success && data.config) {
                         window.CAMPAIGN_VARS = data.config;
                         if (data.code) window.CAMPAIGN_VARS.rawCode = data.code;
-                        console.log(' Index3 loaded campaign parameters:', window.CAMPAIGN_VARS);
+                        console.log(' Index2 loaded campaign parameters:', window.CAMPAIGN_VARS);
                     }
                 }
             } catch (e) {
