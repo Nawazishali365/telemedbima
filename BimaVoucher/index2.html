@@ -629,6 +629,11 @@
 
         let _isSubmitting = false;
 
+        window.addEventListener('pageshow', function () {
+            _isSubmitting = false;
+            setLoading(false);
+        });
+
         async function handleSubmit(event) {
             event.preventDefault();
 

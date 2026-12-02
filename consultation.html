@@ -404,6 +404,13 @@
             const e164_phone = '+92' + phoneNumber;
             sessionStorage.setItem('user_phone_e164', e164_phone);
 
+            // Store MSISDN (923XXXXXXXXX) and partner in sessionStorage and cookies for GA4 events
+            const gaMsisdn = '92' + phoneNumber;
+            sessionStorage.setItem('bima_msisdn', gaMsisdn);
+            sessionStorage.setItem('bima_partner', 'BIMA');
+            document.cookie = 'bima_msisdn=' + encodeURIComponent(gaMsisdn) + '; path=/; max-age=86400; SameSite=Lax';
+            document.cookie = 'bima_partner=BIMA; path=/; max-age=86400; SameSite=Lax';
+
             if (window.ttq) {
                 sha256(e164_phone).then(hashedPhone => {
                     window.ttq.identify({

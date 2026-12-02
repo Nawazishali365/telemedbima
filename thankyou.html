@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thank You - Apna Clinic</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6XT50G80W7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-6XT50G80W7');
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -201,6 +209,7 @@
     <div class="store-buttons">
       <a
         class="store-btn"
+        data-ga-event="playstore_link"
         href="https://play.google.com/store/apps/details?id=com.apna.clinic.android"
         target="_blank"
         rel="noopener noreferrer"
@@ -216,6 +225,7 @@
 
       <a
         class="store-btn"
+        data-ga-event="appstore_link"
         href="https://apps.apple.com/pk/app/apna-clinic/id6807001663"
         target="_blank"
         rel="noopener noreferrer"
@@ -234,6 +244,7 @@
     <div class="service-buttons">
       <a
         class="service-btn"
+        data-ga-event="pharmacy_link"
         href="https://pharmacy.apnaclinic.com.pk/category/all"
         target="_blank"
         rel="noopener noreferrer"
@@ -248,6 +259,7 @@
 
       <a
         class="service-btn"
+        data-ga-event="lab_link"
         href="https://apnaclinic.com.pk/lab-tests"
         target="_blank"
         rel="noopener noreferrer"
@@ -263,5 +275,45 @@
       </a>
     </div>
   </main>
+  <script>
+    (function () {
+      function getCookie(name) {
+        var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var msisdn = String(
+        params.get('msisdn') ||
+        params.get('phone') ||
+        sessionStorage.getItem('bima_msisdn') ||
+        getCookie('bima_msisdn') ||
+        ''
+      );
+      var partner = String(
+        params.get('partner') ||
+        sessionStorage.getItem('bima_partner') ||
+        getCookie('bima_partner') ||
+        'BIMA'
+      );
+
+      function trackEvent(eventName) {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, {
+            msisdn: msisdn,
+            partner: partner
+          });
+        }
+      }
+
+      trackEvent('thankyou_screen');
+
+      document.querySelectorAll('[data-ga-event]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          trackEvent(el.getAttribute('data-ga-event'));
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
