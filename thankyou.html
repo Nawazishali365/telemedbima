@@ -277,9 +277,25 @@
   </main>
   <script>
     (function () {
+      function getCookie(name) {
+        var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : '';
+      }
+
       var params = new URLSearchParams(window.location.search);
-      var msisdn = String(params.get('msisdn') || params.get('phone') || '');
-      var partner = String(params.get('partner') || 'BIMA');
+      var msisdn = String(
+        params.get('msisdn') ||
+        params.get('phone') ||
+        sessionStorage.getItem('bima_msisdn') ||
+        getCookie('bima_msisdn') ||
+        ''
+      );
+      var partner = String(
+        params.get('partner') ||
+        sessionStorage.getItem('bima_partner') ||
+        getCookie('bima_partner') ||
+        'BIMA'
+      );
 
       function trackEvent(eventName) {
         if (typeof gtag === 'function') {
