@@ -193,7 +193,7 @@
         .container.campaign-artwork-tiktok-300 .subscribe-btn-overlay:disabled {
             background: #014784;
             color: #ffffff;
-            opacity: 0.85;
+            opacity: 1;
             cursor: not-allowed;
         }
 
@@ -276,7 +276,9 @@
         }
 
         .container.campaign-artwork-tiktok-600 .subscribe-btn-overlay:disabled {
-            opacity: 0.6;
+            background: #014784;
+            color: #ffffff;
+            opacity: 1;
             cursor: not-allowed;
         }
 
@@ -615,7 +617,6 @@
             const btn = document.querySelector('.subscribe-btn-overlay');
             btn.disabled = isLoading;
             btn.textContent = isLoading ? 'Please wait' : 'Subscribe';
-            btn.style.opacity = isLoading ? '0.7' : '1';
         }
 
         /*  Helper: SHA-256 Hashing  */
