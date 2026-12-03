@@ -278,10 +278,136 @@
         .trust-text a:hover {
             text-decoration: underline;
         }
+
+        /* ── Apna Clinic Themed MSISDN Loader ── */
+        html.msisdn-loading .container {
+            display: none !important;
+        }
+
+        #msisdnLoader {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ffffff 0%, #f4f9f7 100%);
+            z-index: 9998;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+
+        html.msisdn-loading #msisdnLoader {
+            display: flex;
+        }
+
+        .apna-loader-ring {
+            position: relative;
+            width: 84px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .apna-loader-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            border-top-color: #2ecc71;
+            border-right-color: #1ab7ea;
+            border-bottom-color: #2ecc71;
+            border-left-color: #1ab7ea;
+            animation: apnaSpin 1.1s cubic-bezier(0.5, 0.1, 0.5, 0.9) infinite;
+        }
+
+        .apna-loader-cross {
+            width: 44px;
+            height: 44px;
+            border-radius: 22px 22px 4px 22px;
+            background: #111827;
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 6px;
+            padding: 0;
+            animation: apnaPulse 1.6s ease-in-out infinite;
+        }
+
+        .apna-loader-cross span:nth-child(1),
+        .apna-loader-cross span:nth-child(4) {
+            background: #2ecc71;
+        }
+
+        .apna-loader-cross span:nth-child(2),
+        .apna-loader-cross span:nth-child(3) {
+            background: #1ab7ea;
+        }
+
+        .apna-loader-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+        }
+
+        .apna-loader-subtitle {
+            font-size: 13px;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        @keyframes apnaSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes apnaPulse {
+            0%, 100% { transform: scale(0.94); opacity: 0.92; }
+            50% { transform: scale(1.03); opacity: 1; }
+        }
     </style>
+    <script>
+        (function () {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                for (const [key, val] of params.entries()) {
+                    const str = decodeURIComponent(val || '').trim();
+                    const digits = str.replace(/[^0-9]/g, '');
+                    const isMsisdn =
+                        (digits.startsWith('92') && digits.length === 12 && digits[2] === '3') ||
+                        (digits.startsWith('03') && digits.length === 11) ||
+                        (digits.startsWith('3') && digits.length === 10) ||
+                        /(?:(?:\+?92)|0)?(3[0-9]{9})\b/.test(str);
+                    if (isMsisdn) {
+                        document.documentElement.classList.add('msisdn-loading');
+                        break;
+                    }
+                }
+            } catch (e) { }
+        })();
+    </script>
 </head>
 
 <body>
+    <!-- Apna Clinic Themed Loader (shown when MSISDN is provided via UTM/URL params) -->
+    <div id="msisdnLoader" role="status" aria-live="polite">
+        <div class="apna-loader-ring">
+            <div class="apna-loader-cross">
+                <span></span><span></span>
+                <span></span><span></span>
+            </div>
+        </div>
+        <div class="apna-loader-title">Connecting to Apna Clinic</div>
+        <div class="apna-loader-subtitle">Preparing your video consultation…</div>
+    </div>
+
     <div class="container">
         <div class="logo-section">
             <img src="logo.png" alt="Logo" class="logo-img logo-left">
@@ -503,6 +629,7 @@
 
             } catch (err) {
                 console.error('Telemedicine Redirect Error:', err);
+                document.documentElement.classList.remove('msisdn-loading');
                 showToast('⚠ ' + (err.message || 'Verification or authorization failed. Please try again.'), false);
                 _isSubmitting = false;
             } finally {
