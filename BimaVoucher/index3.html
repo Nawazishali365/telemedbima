@@ -321,7 +321,7 @@
         }
 
         .subscribe-btn-overlay:disabled {
-            opacity: 0.6;
+            opacity: 1;
             cursor: not-allowed;
             transform: none;
         }
@@ -624,7 +624,6 @@
             const btn = document.querySelector('.subscribe-btn-overlay');
             btn.disabled = isLoading;
             btn.textContent = isLoading ? 'Please wait' : 'Subscribe';
-            btn.style.opacity = isLoading ? '0.7' : '1';
         }
 
         /*  Helper: SHA-256 Hashing  */
