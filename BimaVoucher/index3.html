@@ -134,33 +134,33 @@
         .container.campaign-artwork-tiktok-300 .phone-input {
             position: absolute;
             left: 35%;
-            top: 0;
+            top: 72%;
+            transform: translateY(-50%);
             width: 63%;
-            height: 100%;
+            height: 80%;
+            box-sizing: border-box;
             border: none;
             outline: none;
             background: transparent;
+            border-radius: 0 9999px 9999px 0;
             color: #0d2743;
             font-family: 'Outfit', sans-serif;
             font-size: 16px;
             font-size: clamp(12px, 3.4cqw, 17px);
             font-weight: 500;
-            padding: 0 8px;
+            padding: 0 12px 0 10px;
             caret-color: #0d2743;
-            transition: background-color 0.15s ease;
         }
 
-        .container:not(.campaign-artwork-tiktok-600) .phone-input:focus,
         .container:not(.campaign-artwork-tiktok-600) .phone-input:not(:placeholder-shown),
-        .container.campaign-artwork-tiktok-300 .phone-input:focus,
         .container.campaign-artwork-tiktok-300 .phone-input:not(:placeholder-shown) {
-            background: #d4eafe !important;
+            background: transparent !important;
             border-radius: 0 9999px 9999px 0;
         }
 
         .container:not(.campaign-artwork-tiktok-600) .phone-input::placeholder,
         .container.campaign-artwork-tiktok-300 .phone-input::placeholder {
-            color: transparent;
+            color: rgba(13, 39, 67, 0.55);
             font-weight: 400;
             font-size: clamp(10px, 2.7cqw, 14px);
         }
@@ -193,7 +193,7 @@
         .container.campaign-artwork-tiktok-300 .subscribe-btn-overlay:disabled {
             background: #014784;
             color: #ffffff;
-            opacity: 0.85;
+            opacity: 1;
             cursor: not-allowed;
         }
 
@@ -220,9 +220,9 @@
         .container.campaign-artwork-tiktok-600 .input-box-overlay {
             position: absolute;
             left: 9.60%;
-            top: 79.65%;
-            width: 80.44%;
-            height: 6.70%;
+            top: 80.20%;
+            width: 80.80%;
+            height: 4.50%;
             display: flex;
             align-items: center;
             z-index: 10;
@@ -230,36 +230,44 @@
 
         .container.campaign-artwork-tiktok-600 .phone-input {
             position: absolute;
-            left: 36%;
-            top: 0;
-            width: 62%;
-            height: 100%;
+            left: 38.5%;
+            top: 62%;
+            transform: translateY(-50%);
+            width: 59.5%;
+            height: 80%;
+            box-sizing: border-box;
             border: none;
             outline: none;
-            background: transparent !important;
+            background: transparent;
+            border-radius: 0 9999px 9999px 0;
             color: #0d2743;
             font-family: 'Outfit', sans-serif;
             font-size: 16px;
             font-size: clamp(12px, 3.4cqw, 17px);
             font-weight: 500;
-            padding: 0 8px;
+            padding: 0 12px 0 10px;
             caret-color: #0d2743;
         }
 
+        .container.campaign-artwork-tiktok-600 .phone-input:not(:placeholder-shown) {
+            background: transparent !important;
+            border-radius: 0 9999px 9999px 0;
+        }
+
         .container.campaign-artwork-tiktok-600 .phone-input::placeholder {
-            color: #7890a8;
+            color: rgba(13, 39, 67, 0.55);
             font-weight: 400;
             font-size: clamp(10px, 2.7cqw, 14px);
         }
 
         .container.campaign-artwork-tiktok-600 .subscribe-btn-overlay {
             position: absolute;
-            left: 9.35%;
-            top: 86.95%;
-            width: 81.25%;
-            height: 5.50%;
+            left: 9.60%;
+            top: 85.80%;
+            width: 80.80%;
+            height: 4.80%;
             background: transparent;
-            color: #0d2743;
+            color: transparent;
             border: none;
             border-radius: 9999px;
             font-family: 'Outfit', sans-serif;
@@ -276,14 +284,16 @@
         }
 
         .container.campaign-artwork-tiktok-600 .subscribe-btn-overlay:disabled {
-            opacity: 0.6;
+            background: #014784;
+            color: #ffffff;
+            opacity: 1;
             cursor: not-allowed;
         }
 
         .container.campaign-artwork-tiktok-600 .consent-container {
             position: absolute;
             left: 35%;
-            top: 93.8%;
+            top: 93.2%;
             width: 30%;
             height: 3.2%;
             display: flex;
@@ -312,7 +322,7 @@
         }
 
         .subscribe-btn-overlay:disabled {
-            opacity: 0.6;
+            opacity: 1;
             cursor: not-allowed;
             transform: none;
         }
@@ -615,7 +625,6 @@
             const btn = document.querySelector('.subscribe-btn-overlay');
             btn.disabled = isLoading;
             btn.textContent = isLoading ? 'Please wait' : 'Subscribe';
-            btn.style.opacity = isLoading ? '0.7' : '1';
         }
 
         /*  Helper: SHA-256 Hashing  */
