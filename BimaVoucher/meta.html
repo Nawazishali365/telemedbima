@@ -84,7 +84,7 @@
             max-width: 56.25vh;
             /* 9/16 ratio of viewport height */
             max-width: 56.25dvh;
-            background-image: url('campaign2 artwork.jpeg');
+            background-image: url('campaign_artwork_meta_300.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -111,15 +111,14 @@
 
         /* 
            Input Box Overlay 
-           Position: y=1156 to 1260, x=124 to 753 in 900x1600 campaign2 artwork
-           Left: 13.78%, Top: 72.25%, Width: 70.00%, Height: 6.56%
+           Aligned to the JazzCash pill box in campaign_artwork_meta_300.webp & campaign_artwork_meta_600.webp
         */
         .input-box-overlay {
             position: absolute;
-            left: 13.78%;
-            top: 72.25%;
-            width: 70.00%;
-            height: 6.56%;
+            left: 10.5%;
+            top: 83.2%;
+            width: 79%;
+            height: 4.2%;
             display: flex;
             align-items: center;
             z-index: 10;
@@ -127,13 +126,13 @@
 
         /* 
            Input field covering the text area to the right of the artwork's printed JazzCash logo & divider.
-           Using transparent background so it seamlessly blends with the artwork's printed white pill box!
+           Using transparent background so it seamlessly blends with the artwork's printed pill box!
         */
         .phone-input {
             position: absolute;
-            left: 20.5%;
+            left: 36.5%;
             top: 0;
-            width: 79.5%;
+            width: 63.5%;
             height: 100%;
             border: none;
             outline: none;
@@ -162,18 +161,16 @@
 
         /* 
            Subscribe Button Overlay
-           Position: y=1298 to 1404, x=123 to 754 in 900x1600 campaign2 artwork
-           Left: 13.67%, Top: 81.125%, Width: 70.22%, Height: 6.68%
-           Using transparent background to overlay directly over the artwork's printed white button!
+           Aligned to the printed blue Subscribe button in campaign_artwork_meta_300.webp & campaign_artwork_meta_600.webp
         */
         .subscribe-btn-overlay {
             position: absolute;
-            left: 13.67%;
-            top: 81.125%;
-            width: 70.22%;
-            height: 6.68%;
+            left: 10.5%;
+            top: 88.4%;
+            width: 79%;
+            height: 4.2%;
             background: transparent;
-            color: #16497B;
+            color: transparent;
             border: none;
             border-radius: 9999px;
             font-family: 'Outfit', sans-serif;
@@ -215,58 +212,54 @@
             animation: button-spinner 0.7s linear infinite;
         }
 
-        /* White text price info centered under the Subscribe button */
+        /* Price info is already printed in the artwork */
         .price-info {
-            position: absolute;
-            left: 0;
-            top: 88.4%;
-            width: 100%;
-            text-align: center;
-            font-size: 14.5px;
-            font-size: clamp(10.5px, 2.8cqw, 14.5px);
-            font-weight: 600;
-            color: #ffffff;
-            letter-spacing: 0.3px;
+            display: none;
         }
 
-        /* Consent Container (perfectly centered flex container to align checkbox and text) */
+        /* Consent Container (transparent clickable overlay over the artwork's printed "T&Cs Apply*") */
         .consent-container {
             position: absolute;
-            left: 13.67%;
-            width: 70.22%;
-            top: 90.8%;
+            left: 35%;
+            width: 30%;
+            top: 93.8%;
+            height: 2.5%;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             z-index: 10;
         }
 
+        /* Artwork-specific alignment for campaign_artwork_meta_600.webp */
+        .container.artwork-600 .input-box-overlay {
+            left: 10.0%;
+            top: 80.7%;
+            width: 80.0%;
+            height: 4.1%;
+        }
+
+        .container.artwork-600 .subscribe-btn-overlay {
+            left: 10.0%;
+            top: 85.8%;
+            width: 80.0%;
+            height: 4.2%;
+        }
+
+        .container.artwork-600 .consent-container {
+            top: 92.8%;
+        }
+
         .consent-label {
-            display: flex;
-            align-items: flex-start;
+            display: none;
+        }
+
+        .consent-link-overlay {
+            display: block;
+            width: 100%;
+            height: 100%;
+            color: transparent;
+            text-decoration: none;
             cursor: pointer;
-            user-select: none;
-        }
-
-        /* White text consent overlay with active hyperlink */
-        .consent-text {
-            color: #ffffff;
-            font-size: 10.5px;
-            font-size: clamp(9px, 2.1cqw, 10.5px);
-            line-height: 1.35;
-            text-align: left;
-            font-weight: 400;
-        }
-
-        .consent-text a {
-            color: #ffffff;
-            text-decoration: underline;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .consent-text a:hover {
-            color: #FFE100;
         }
 
         /* Toast notifications */
@@ -433,19 +426,12 @@
             <!-- Price Info Text (now rendered as White HTML text over the painted block) -->
             <div class="price-info" id="priceInfoEl">Only Rs. 10/Day  Full family covered</div>
 
-            <!-- Consent Row (combining visible styled checkbox and text in a single container for perfect layout) -->
+            <!-- Consent Row (transparent clickable overlay over the artwork's printed "T&Cs Apply*") -->
             <div class="consent-container">
-                <label class="consent-label" for="consentCheckbox">
-                    <input type="checkbox" id="consentCheckbox"
-                        style="margin-top: 2px; margin-right: 6px; width: 13px; height: 13px; cursor: pointer; flex-shrink: 0; accent-color: #FFE100;"
-                        checked required>
-                    <span class="consent-text">
-                        By clicking Subscribe, you accept the <a
-                            href="terms_and_conditions_bima.html?returnUrl=index4.html" id="termsLink" target="_blank"
-                            onclick="sessionStorage.setItem('tc_return_url', window.location.href)">Terms &
-                            Conditions</a>
-                    </span>
-                </label>
+                <input type="checkbox" id="consentCheckbox" style="display: none;" checked required>
+                <a href="terms_and_conditions_bima.html?returnUrl=index4.html" id="termsLink" target="_blank"
+                    class="consent-link-overlay" aria-label="Terms & Conditions"
+                    onclick="sessionStorage.setItem('tc_return_url', window.location.href)"></a>
             </div>
         </form>
     </div>
@@ -825,7 +811,7 @@
                 });
 
                 document.body.appendChild(jcForm);
-                sessionStorage.setItem('jazzcash_source', 'BimaVoucher/index4.html');
+                sessionStorage.setItem('jazzcash_source', `BimaVoucher/meta.html${window.location.search}`);
                 sessionStorage.setItem('campaign_code', campaignCode);
 
                 setTimeout(() => jcForm.submit(), 800);
@@ -880,7 +866,7 @@
             const productCode = cVars.productCode || 'bima_telemed_voucher';
             const price = Number(cVars.price) || 300;
             const currency = cVars.currency || 'PKR';
-            const artworkImage = cVars.artworkImage || 'campaign2 artwork.jpeg';
+            const artworkImage = cVars.artworkImage || (price === 600 ? 'campaign_artwork_meta_600.webp' : 'campaign_artwork_meta_300.webp');
             const backgroundColor = cVars.backgroundColor || '#0d2743';
             const textColor = cVars.textColor || '#ffffff';
             const termsUrl = cVars.termsUrl || 'terms_and_conditions_bima.html';
@@ -905,26 +891,13 @@
                 }
             }
 
-            // Dynamically update consent label, consent text, and Terms & Conditions link text color
-            if (textColor) {
-                const consentTextEl = document.querySelector('.consent-text');
-                if (consentTextEl) {
-                    consentTextEl.style.color = textColor;
-                }
-                const consentLabelEl = document.querySelector('.consent-label');
-                if (consentLabelEl) {
-                    consentLabelEl.style.color = textColor;
-                }
-                const termsLinkEl = document.getElementById('termsLink');
-                if (termsLinkEl) {
-                    termsLinkEl.style.color = textColor;
-                }
-            }
+            // Keep consent checkbox hidden and T&Cs overlay transparent
 
             // Dynamically update container artwork background image
             const containerEl = document.querySelector('.container');
             if (containerEl && artworkImage) {
                 containerEl.style.backgroundImage = `url('${artworkImage}')`;
+                containerEl.classList.toggle('artwork-600', artworkImage.includes('600'));
             }
 
             // Dynamically update Terms & Conditions link href
