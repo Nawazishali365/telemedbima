@@ -1082,7 +1082,19 @@
             // Dynamically update Terms & Conditions link href
             const termsLinkEl = document.getElementById('termsLink');
             const artworkTermsOverlayEl = document.getElementById('artworkTermsOverlay');
-            if (termsUrl) {
+            const isPassLandingArtwork = [
+                'Family Pass.webp',
+                'Solo Pass.webp'
+            ].includes(artworkImage);
+            if (isPassLandingArtwork) {
+                const passTermsHref = '/pharmacy_campaign/terms_and_conditions_bima.pdf';
+                if (termsLinkEl) {
+                    termsLinkEl.href = passTermsHref;
+                }
+                if (artworkTermsOverlayEl) {
+                    artworkTermsOverlayEl.href = passTermsHref;
+                }
+            } else if (termsUrl) {
                 const resolvedTermsHref = `${termsUrl}?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
                 if (termsLinkEl) {
                     termsLinkEl.href = resolvedTermsHref;
