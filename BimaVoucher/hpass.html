@@ -316,123 +316,95 @@
             width: 82.73%;
         }
 
-        .campaign-artwork-landing-family .input-box-overlay {
-            left: 12%;
-            top: 79.1%;
-            width: 76%;
-            height: 5.5%;
-        }
-
-        .campaign-artwork-landing-family .phone-input {
-            left: 24%;
-            width: 76%;
-            font-size: clamp(9px, 2.7cqw, 12px);
-        }
-
-        .campaign-artwork-landing-family .subscribe-btn-overlay {
-            left: 12%;
-            top: 85.8%;
-            width: 76%;
+        .campaign-artwork-landing-family .input-box-overlay,
+        .campaign-artwork-landing-solo .input-box-overlay {
+            left: 7.2%;
+            top: 78.25%;
+            width: 85.6%;
             height: 5.3%;
-            font-size: clamp(12px, 4.1cqw, 19px);
         }
 
-        .campaign-artwork-landing-family .price-info {
+        .campaign-artwork-landing-family .phone-input,
+        .campaign-artwork-landing-solo .phone-input {
+            left: 37%;
+            width: 61%;
+            font-size: clamp(10px, 3cqw, 13px);
+        }
+
+        .campaign-artwork-landing-family .subscribe-btn-overlay,
+        .campaign-artwork-landing-solo .subscribe-btn-overlay {
+            left: 7.2%;
+            top: 85.45%;
+            width: 85.6%;
+            height: 5.4%;
+            font-size: clamp(12px, 4.1cqw, 19px);
+            color: transparent;
+            background: transparent;
+        }
+
+        .campaign-artwork-landing-family .price-info,
+        .campaign-artwork-landing-solo .price-info {
             display: none;
         }
 
-        .campaign-artwork-landing-family .consent-container {
-            left: 12%;
-            top: 91.5%;
-            width: 76%;
+        .campaign-artwork-landing-family .consent-container,
+        .campaign-artwork-landing-solo .consent-container {
+            display: none;
         }
 
         .campaign-artwork-landing-family .consent-label,
         .campaign-artwork-landing-family .consent-text,
-        .campaign-artwork-landing-family .consent-text a {
-            color: #0d2743 !important;
+        .campaign-artwork-landing-solo .consent-label,
+        .campaign-artwork-landing-solo .consent-text {
+            color: #ffffff !important;
+        }
+
+        .campaign-artwork-landing-family .consent-label,
+        .campaign-artwork-landing-solo .consent-label {
+            align-items: center;
         }
 
         .campaign-artwork-landing-family .consent-text,
         .campaign-artwork-landing-solo .consent-text {
-            font-size: clamp(8px, 2cqw, 9px);
+            font-size: clamp(7px, 1.8cqw, 8px);
+            line-height: 1.1;
         }
 
         .campaign-artwork-landing-family .consent-text a,
         .campaign-artwork-landing-solo .consent-text a {
             display: inline-block;
             margin-left: 2px;
-            padding: 2px 8px;
+            padding: 1px 6px;
             border-radius: 9999px;
-            background-color: #0d2743;
-            color: #ffffff !important;
-            font-size: clamp(9px, 2.4cqw, 11px);
+            background-color: #ffe100;
+            color: #0d2743 !important;
+            font-size: clamp(8px, 2.2cqw, 10px);
             font-weight: 600;
-            line-height: 1.2;
+            line-height: 1.1;
             text-decoration: none;
             white-space: nowrap;
         }
 
         .campaign-artwork-landing-family .consent-text a:hover,
         .campaign-artwork-landing-solo .consent-text a:hover {
-            background-color: #16497b;
+            background-color: #ffffff;
         }
 
-        .campaign-artwork-landing-solo .input-box-overlay {
-            left: 9%;
-            top: 81%;
-            width: 82%;
-            height: 5.8%;
-        }
-
-        .campaign-artwork-landing-solo .phone-input {
-            left: 25%;
-            width: 75%;
-            font-size: clamp(9px, 2.7cqw, 12px);
-        }
-
-        .campaign-artwork-landing-solo .subscribe-btn-overlay {
-            left: 9%;
-            top: 88%;
-            width: 82%;
-            height: 5.8%;
-            font-size: clamp(12px, 4.1cqw, 19px);
-        }
-
-        .campaign-artwork-landing-solo .price-info {
+        .artwork-terms-overlay {
             display: none;
         }
 
-        .campaign-artwork-landing-solo .consent-container {
-            left: 5%;
-            top: 94.2%;
-            width: 90%;
-        }
-
-        .campaign-artwork-landing-solo .consent-label,
-        .campaign-artwork-landing-solo .consent-text {
-            color: #ffffff !important;
-        }
-
-        .campaign-artwork-landing-solo .consent-label {
-            align-items: center;
-        }
-
-        .campaign-artwork-landing-solo .consent-text {
-            font-size: clamp(7px, 1.8cqw, 8px);
-            line-height: 1.1;
-        }
-
-        .campaign-artwork-landing-solo .consent-text a {
-            padding: 0 6px;
-            background-color: #ffe100;
-            color: #0d2743 !important;
-            font-size: clamp(8px, 2.2cqw, 10px);
-            line-height: 1;
-        }
-
-        .campaign-artwork-landing-solo .consent-text a:hover {
-            background-color: #ffffff;
+        .campaign-artwork-landing-family .artwork-terms-overlay,
+        .campaign-artwork-landing-solo .artwork-terms-overlay {
+            display: block;
+            position: absolute;
+            left: 38%;
+            top: 93.2%;
+            width: 24%;
+            height: 2.3%;
+            z-index: 12;
+            cursor: pointer;
+            background: transparent;
         }
 
         /* Toast notifications */
@@ -614,6 +586,7 @@
                 </label>
             </div>
         </form>
+        <a href="terms_and_conditions_bima.html?returnUrl=index4.html" id="artworkTermsOverlay" class="artwork-terms-overlay" target="_blank" rel="noopener noreferrer" aria-label="Terms and Conditions" onclick="sessionStorage.setItem('tc_return_url', window.location.href)"></a>
     </div>
 
     <!-- Toast Notification Box -->
@@ -1108,8 +1081,15 @@
 
             // Dynamically update Terms & Conditions link href
             const termsLinkEl = document.getElementById('termsLink');
-            if (termsLinkEl && termsUrl) {
-                termsLinkEl.href = `${termsUrl}?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+            const artworkTermsOverlayEl = document.getElementById('artworkTermsOverlay');
+            if (termsUrl) {
+                const resolvedTermsHref = `${termsUrl}?returnUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
+                if (termsLinkEl) {
+                    termsLinkEl.href = resolvedTermsHref;
+                }
+                if (artworkTermsOverlayEl) {
+                    artworkTermsOverlayEl.href = resolvedTermsHref;
+                }
             }
 
             // Dynamic Page View Event Tracking (picked from campaigns config)
