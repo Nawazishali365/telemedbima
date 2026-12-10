@@ -704,7 +704,7 @@
                         }
                     }
                     setLoading(false);
-                    // _isSubmitting stays true - prevents HE from re-triggering submission
+                    _isSubmitting = false;
                     showCustomAlert("You're already registered to Telemedicine Product, please reachout to 042 111 11 9878");
                     return;
                 }
