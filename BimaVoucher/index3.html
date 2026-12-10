@@ -85,7 +85,7 @@
             max-width: 56.25vh;
             /* 9/16 ratio of viewport height */
             max-width: 56.25dvh;
-            background-image: url('campaign_artwork_tiktok_300.webp');
+            background-image: url('campaign_artwork_meta_600.webp');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -296,6 +296,97 @@
             top: 93.2%;
             width: 30%;
             height: 3.2%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* =========================================================
+           3. Meta 600 Artwork Layout (campaign_artwork_meta_600.webp)
+           ========================================================= */
+        .container.campaign-artwork-meta-600 {
+            background-image: url('campaign_artwork_meta_600.webp');
+        }
+
+        .container.campaign-artwork-meta-600 .input-box-overlay {
+            position: absolute;
+            left: 9.78%;
+            top: 81.85%;
+            width: 80.18%;
+            height: 3.70%;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .container.campaign-artwork-meta-600 .phone-input {
+            position: absolute;
+            left: 34%;
+            top: 0;
+            width: 64%;
+            height: 100%;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #0d2743;
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-size: clamp(12px, 3.4cqw, 17px);
+            font-weight: 500;
+            padding: 0 8px;
+            caret-color: #0d2743;
+            transition: background-color 0.15s ease;
+        }
+
+        .container.campaign-artwork-meta-600 .phone-input:focus,
+        .container.campaign-artwork-meta-600 .phone-input:not(:placeholder-shown) {
+            background: #e9f3fc !important;
+            border-radius: 0 9999px 9999px 0;
+        }
+
+        .container.campaign-artwork-meta-600 .phone-input::placeholder {
+            color: #7890a8;
+            font-weight: 400;
+            font-size: clamp(10px, 2.7cqw, 14px);
+        }
+
+        .container.campaign-artwork-meta-600 .subscribe-btn-overlay {
+            position: absolute;
+            left: 9.78%;
+            top: 86.10%;
+            width: 80.18%;
+            height: 4.35%;
+            background: transparent;
+            color: transparent;
+            border: none;
+            border-radius: 9999px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+            font-size: clamp(15px, 4.0cqw, 20px);
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+        }
+
+        .container.campaign-artwork-meta-600 .subscribe-btn-overlay:disabled {
+            background: #014784;
+            color: #ffffff;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+
+        .container.campaign-artwork-meta-600 .consent-container {
+            position: absolute;
+            left: 38%;
+            top: 94.6%;
+            width: 24%;
+            height: 2.8%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -523,7 +614,7 @@
         <form class="form-overlay" onsubmit="handleSubmit(event)">
             <!-- Phone Number Input Wrapper -->
             <div class="input-box-overlay">
-                <input type="tel" class="phone-input" id="phoneNumber" placeholder="Enter your Jazzcash number" required
+                <input type="tel" class="phone-input" id="phoneNumber" placeholder="Enter Your JazzCash number" required
                     pattern="(03|3)[0-9]{9}" title="Please enter a valid JazzCash mobile number (e.g. 03XXXXXXXXX)">
             </div>
 
@@ -732,7 +823,7 @@
                         gtag('event', duplicateEventName, { campaign_code: campaignCode });
                     }
                     setLoading(false);
-                    // _isSubmitting stays true - prevents HE from re-triggering submission
+                    _isSubmitting = false;
                     showCustomAlert("You're already registered to Telemedicine Product, please reachout to 042 111 11 9878");
                     return;
                 }
@@ -891,13 +982,16 @@
             const productCode = cVars.productCode || 'bima_telemed_voucher';
             const price = Number(cVars.price) || 300;
             const currency = cVars.currency || 'PKR';
-            let artworkImage = cVars.artworkImage || 'campaign_artwork_tiktok_300.webp';
+            let artworkImage = cVars.artworkImage || 'campaign_artwork_meta_600.webp';
             const cleanCode = (campaignCode || '').toLowerCase();
             const cleanArtwork = (artworkImage || '').toLowerCase();
 
-            const is600 = cleanCode.includes('600') || (rawCampaignCode || '').toLowerCase().includes('600') || cleanArtwork.includes('600');
+            const isMeta600 = cleanArtwork.includes('meta_600') || cleanArtwork.includes('meta-600');
+            const is600 = !isMeta600 && (cleanCode.includes('600') || (rawCampaignCode || '').toLowerCase().includes('600') || cleanArtwork.includes('600'));
 
-            if (is600) {
+            if (isMeta600) {
+                artworkImage = 'campaign_artwork_meta_600.webp';
+            } else if (is600) {
                 artworkImage = 'campaign_artwork_tiktok_600.webp';
             } else if (artworkImage === 'campaign_artwork_tiktok_300.jpeg' || artworkImage === 'campaign2 artwork.jpeg') {
                 artworkImage = 'campaign_artwork_tiktok_300.webp';
@@ -943,7 +1037,8 @@
             if (containerEl && artworkImage) {
                 containerEl.style.backgroundImage = `url('${artworkImage}')`;
                 containerEl.classList.toggle('campaign-artwork-tiktok-600', is600);
-                containerEl.classList.toggle('campaign-artwork-tiktok-300', !is600);
+                containerEl.classList.toggle('campaign-artwork-meta-600', isMeta600);
+                containerEl.classList.toggle('campaign-artwork-tiktok-300', !is600 && !isMeta600);
             }
 
             // Dynamically update Terms & Conditions link href
