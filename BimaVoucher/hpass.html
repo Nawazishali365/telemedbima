@@ -34,6 +34,11 @@
                 '--campaign-artwork',
                 `url(${JSON.stringify(initialArtwork)})`
             );
+            const artworkPreload = document.createElement('link');
+            artworkPreload.rel = 'preload';
+            artworkPreload.as = 'image';
+            artworkPreload.href = initialArtwork;
+            document.head.appendChild(artworkPreload);
         }
     </script>
     <script>
@@ -158,7 +163,7 @@
             color: #1e293b;
             font-family: 'Outfit', sans-serif;
             font-size: 16px;
-            font-size: clamp(13px, 3.6cqw, 18px);
+            font-size: clamp(16px, 4.2cqw, 21px);
             font-weight: 500;
             padding: 0 12px;
         }
@@ -216,20 +221,27 @@
         }
 
         .subscribe-btn-overlay:disabled {
-            opacity: 0.6;
+            opacity: 1;
             cursor: not-allowed;
             transform: none;
         }
 
+        .subscribe-btn-overlay.is-loading {
+            font-size: 0;
+            pointer-events: none;
+            background: #f4ebda;
+            border-radius: 9999px;
+        }
+
         .subscribe-btn-overlay.is-loading::after {
             content: '';
-            width: 16px;
-            height: 16px;
-            margin-left: 8px;
-            border: 2px solid currentColor;
+            width: 24px;
+            height: 24px;
+            border: 4px solid #16497b;
             border-right-color: transparent;
             border-radius: 50%;
             animation: button-spinner 0.7s linear infinite;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7));
         }
 
         /* White text price info centered under the Subscribe button */
@@ -328,7 +340,7 @@
         .campaign-artwork-landing-solo .phone-input {
             left: 37%;
             width: 61%;
-            font-size: clamp(10px, 3cqw, 13px);
+            font-size: clamp(14px, 3.8cqw, 16px);
         }
 
         .campaign-artwork-landing-family .subscribe-btn-overlay,
@@ -340,6 +352,33 @@
             font-size: clamp(12px, 4.1cqw, 19px);
             color: transparent;
             background: transparent;
+        }
+
+        .campaign-artwork-meta-pass .subscribe-btn-overlay.is-loading,
+        .campaign-artwork-landing-family .subscribe-btn-overlay.is-loading {
+            background: linear-gradient(90deg, #c8e6fd 0%, #b7ddf7 55%, #a7d7ff 100%);
+        }
+
+        .campaign-artwork-landing-solo .subscribe-btn-overlay.is-loading {
+            background: #f7fafb;
+        }
+
+        .campaign-artwork-red-pass .subscribe-btn-overlay.is-loading {
+            background: linear-gradient(90deg, #ed171f 0%, #df101b 55%, #ed171f 100%);
+        }
+
+        .campaign-artwork-voucher .subscribe-btn-overlay.is-loading {
+            background: linear-gradient(90deg, #003f78 0%, #0068b3 52%, #003f78 100%);
+        }
+
+        .campaign-artwork-red-pass .subscribe-btn-overlay.is-loading::after,
+        .campaign-artwork-voucher .subscribe-btn-overlay.is-loading::after {
+            border-color: #fff;
+            border-right-color: transparent;
+        }
+
+        .container .subscribe-btn-overlay.is-loading {
+            font-size: 0;
         }
 
         .campaign-artwork-landing-family .price-info,
@@ -665,7 +704,8 @@
             btn.disabled = isLoading;
             btn.textContent = isLoading ? 'Processing' : 'Subscribe';
             btn.classList.toggle('is-loading', isLoading);
-            btn.style.opacity = isLoading ? '0.7' : '1';
+            btn.style.opacity = '1';
+            btn.setAttribute('aria-busy', isLoading);
         }
 
         /*  Helper: SHA-256 Hashing  */
@@ -1064,10 +1104,19 @@
             const containerEl = document.querySelector('.container');
             if (containerEl && artworkImage) {
                 containerEl.style.backgroundImage = `url('${artworkImage}')`;
+                const cleanArtwork = artworkImage.toLowerCase();
                 const isLegacyHealthPassArtwork = [
                     'campaign_artwork_meta_solo.png',
                     'campaign_artwork_meta_fam.png'
                 ].includes(artworkImage);
+                containerEl.classList.toggle('campaign-artwork-red-pass', [
+                    'family pass.webp',
+                    'solo pass.webp'
+                ].includes(cleanArtwork));
+                containerEl.classList.toggle(
+                    'campaign-artwork-voucher',
+                    /campaign_artwork_(meta|tiktok)_(300|600)\.(webp|jpe?g)$/.test(cleanArtwork)
+                );
                 containerEl.classList.toggle('campaign-artwork-meta-pass', isLegacyHealthPassArtwork);
                 containerEl.classList.toggle('campaign-artwork-landing-family', [
                     'Landing Page- Family Pass.png',
