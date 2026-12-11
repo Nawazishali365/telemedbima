@@ -522,9 +522,13 @@
                 else source = '/BimaVoucher/index3.html';
             }
 
+            const isMetaVoucherCampaign = ['qa_meta_300', 'qa_meta_600', 'meta_300', 'meta_600']
+                .includes(rawCampaignCode.toLowerCase());
             const homeBtn = document.querySelector('.home-btn');
             if (homeBtn) {
-                let targetHref = source.startsWith('/') ? source : '/' + source;
+                let targetHref = isMetaVoucherCampaign
+                    ? '/BimaVoucher/meta.html'
+                    : (source.startsWith('/') ? source : '/' + source);
                 // If targetHref doesn't have campaignCode, attach it
                 if (!targetHref.includes('campaignCode=') && rawCampaignCode && rawCampaignCode !== 'default') {
                     targetHref += (targetHref.includes('?') ? '&' : '?') + 'campaignCode=' + encodeURIComponent(rawCampaignCode);
