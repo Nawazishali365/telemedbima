@@ -28,6 +28,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BIMA Health - Campaign</title>
     <script>
+        const initialCampaignArtwork = window.CAMPAIGN_VARS && window.CAMPAIGN_VARS.artworkImage;
+        if (initialCampaignArtwork) {
+            document.documentElement.style.setProperty(
+                '--campaign-artwork',
+                `url(${JSON.stringify(initialCampaignArtwork)})`
+            );
+            const artworkPreload = document.createElement('link');
+            artworkPreload.rel = 'preload';
+            artworkPreload.as = 'image';
+            artworkPreload.href = initialCampaignArtwork;
+            document.head.appendChild(artworkPreload);
+        }
+    </script>
+    <script>
         function setMetaDomainVerification(token) {
             const existingTag = document.querySelector('meta[name="facebook-domain-verification"]');
             if (existingTag) existingTag.remove();
@@ -84,7 +98,7 @@
             max-width: 56.25vh;
             /* 9/16 ratio of viewport height */
             max-width: 56.25dvh;
-            background-image: url('campaign_artwork_meta_300.webp');
+            background-image: var(--campaign-artwork, none);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -470,15 +484,17 @@
 
     <script>
         /*  Dynamic Campaign Parameters State (100% dynamically loaded from campaigns.json)  */
-        window.CAMPAIGN_VARS = {
-            campaignCode: '',
-            campaignPlatform: 'meta', // Meta events by default for index4.html
-            pixelId: '',
-            productCode: '',
-            price: 300,
-            currency: 'PKR',
-            events: {}
-        };
+        window.CAMPAIGN_VARS = window.CAMPAIGN_VARS && Object.keys(window.CAMPAIGN_VARS).length
+            ? window.CAMPAIGN_VARS
+            : {
+                campaignCode: '',
+                campaignPlatform: 'meta', // Meta events by default for index4.html
+                pixelId: '',
+                productCode: '',
+                price: 300,
+                currency: 'PKR',
+                events: {}
+            };
 
         /*  Utility: Custom Alert Modal  */
         function showCustomAlert(message) {
